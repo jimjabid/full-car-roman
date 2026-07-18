@@ -1,5 +1,15 @@
 # Prototype stage: demo URL must not be indexed (pages also carry meta noindex).
 # TODO(production): at fullcarroman.com cutover switch to Allow: / (keep /admin/ disallowed)
 # and Sitemap: https://fullcarroman.com/sitemap-index.xml
+# Link-preview scrapers stay allowed so WhatsApp/FB/IG shares render the OG card.
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
 User-agent: *
 Disallow: /
