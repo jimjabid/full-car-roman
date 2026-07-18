@@ -1,0 +1,48 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import CatalogIsland from '../islands/CatalogIsland';
+
+const settingsEntry = await getEntry('settings', 'settings');
+if (!settingsEntry) throw new Error('Missing src/content/site/settings.yaml');
+const s = settingsEntry.data;
+const waDigits = (s.whatsapp ?? s.phone).replace(/\D/g, '');
+
+const entries = await getCollection('vehicles');
+const vehicles = await Promise.all(
+  entries
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async (v) => ({
+      id: v.id,
+      title: v.data.title,
+      marca: v.data.marca,
+      year: v.data.year,
+      km: v.data.km,
+      fuel: v.data.fuel,
+      transmission: v.data.transmission,
+      price: v.data.price ?? null,
+      featured: v.data.featured,
+      sold: v.data.sold,
+      images: await Promise.all(
+        v.data.images.map(async (img) => {
+          const out = await getImage({ src: img.src, widths: [480, 960], format: 'webp' });
+          return {
+            src: out.src,
+            srcSet: out.srcSet.attribute,
+            alt: img.alt ?? v.data.title,
+          };
+        })
+      ),
+    }))
+);
+---
+
+<section id="catalogo" class="mx-auto max-w-6xl px-6 py-16" data-animate-section>
+  <h2 class="text-center text-3xl font-bold text-accent">Catálogo de Autos Usados</h2>
+  <p class="mt-2 text-center text-ink-soft">
+    Stock real, renovado todas las semanas. ¿No ves lo que buscás? Escribinos.
+  </p>
+  <div class="mt-10">
+    <CatalogIsland client:visible vehicles={vehicles} whatsapp={waDigits} />
+  </div>
+</section>

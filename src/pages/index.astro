@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/sections/Header.astro';
+import Hero from '../components/sections/Hero.astro';
+import Catalog from '../components/sections/Catalog.astro';
+import SellingPoints from '../components/sections/SellingPoints.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Contact from '../components/sections/Contact.astro';
+import FooterCta from '../components/sections/FooterCta.astro';
+import BottomBar from '../components/BottomBar.astro';
+import { getEntry } from 'astro:content';
+
+const settingsEntry = await getEntry('settings', 'settings');
+if (!settingsEntry) throw new Error('Missing src/content/site/settings.yaml');
+---
+
+<Base title={settingsEntry.data.businessName}>
+  <Header />
+  <Hero />
+  <Catalog />
+  <SellingPoints />
+  <Testimonials />
+  <Contact />
+  <FooterCta />
+  <BottomBar />
+</Base>

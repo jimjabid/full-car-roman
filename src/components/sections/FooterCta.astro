@@ -1,0 +1,36 @@
+---
+import { getEntry } from 'astro:content';
+
+const settingsEntry = await getEntry('settings', 'settings');
+const heroEntry = await getEntry('hero', 'hero');
+if (!settingsEntry || !heroEntry) throw new Error('Missing site singletons');
+const s = settingsEntry.data;
+const hero = heroEntry.data;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-brand text-surface">
+  <div class="mx-auto max-w-4xl px-6 py-16 text-center" data-animate-section>
+    <p class="text-2xl font-bold">{s.tagline}</p>
+    <a
+      href={hero.ctaHref}
+      class="mt-8 inline-block rounded-pill bg-accent px-8 py-4 font-semibold text-surface-subtle"
+    >
+      {hero.ctaLabel}
+    </a>
+    {
+      s.socials.length > 0 && (
+        <nav class="mt-10 flex justify-center gap-6">
+          {s.socials.map((x) => (
+            <a href={x.url} target="_blank" rel="noopener" class="text-surface/80 underline-offset-4 hover:underline">
+              {x.label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </div>
+  <p class="pb-6 text-center text-sm text-surface/60">
+    © {year} {s.businessName} — Todos los derechos reservados
+  </p>
+</footer>

@@ -1,0 +1,5 @@
+# Prototype stage: demo URL must not be indexed (pages also carry meta noindex).
+# TODO(production): at fullcarroman.com cutover switch to Allow: / (keep /admin/ disallowed)
+# and Sitemap: https://fullcarroman.com/sitemap-index.xml
+User-agent: *
+Disallow: /

@@ -1,0 +1,76 @@
+---
+import { getEntry } from 'astro:content';
+
+const settingsEntry = await getEntry('settings', 'settings');
+if (!settingsEntry) throw new Error('Missing src/content/site/settings.yaml');
+const s = settingsEntry.data;
+const waDigits = (s.whatsapp ?? s.phone).replace(/\D/g, '');
+const mapsQuery = encodeURIComponent(
+  `${s.address.street}, ${s.address.locality}, ${s.address.region}`
+);
+// NAP shown here must match the JSON-LD in Seo.astro exactly — same source, so it does.
+---
+
+<section id="contacto" class="mx-auto max-w-6xl px-6 py-20" data-animate-section>
+  <h2 class="text-center text-3xl font-bold text-brand">Dónde encontrarnos</h2>
+  <div class="mt-10 grid gap-10 md:grid-cols-2">
+    <div class="space-y-6">
+      <address class="not-italic space-y-3">
+        <p class="text-xl font-semibold">{s.businessName}</p>
+        <p class="text-ink-soft">
+          {s.address.street}, {s.address.locality}, {s.address.region}
+        </p>
+        <p>
+          <a href={`tel:${s.phone.replace(/[^\d+]/g, '')}`} class="font-semibold text-accent">
+            {s.phone}
+          </a>
+        </p>
+        {
+          s.whatsapp && (
+            <p>
+              <a
+                href={`https://wa.me/${waDigits}?text=${encodeURIComponent('Hola, quiero consultar por un auto.')}`}
+                target="_blank"
+                rel="noopener"
+                class="inline-block rounded-pill bg-accent px-6 py-3 font-semibold text-surface-subtle"
+              >
+                Escribinos por WhatsApp
+              </a>
+            </p>
+          )
+        }
+      </address>
+      <div>
+        <h3 class="font-semibold">Horarios</h3>
+        <ul class="mt-3 space-y-1 text-ink-soft">
+          {
+            s.hours.map((h) => (
+              <li>
+                {h.days}: {h.opens}–{h.closes}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {
+        s.socials.length > 0 && (
+          <nav class="flex gap-5">
+            {s.socials.map((x) => (
+              <a href={x.url} target="_blank" rel="noopener" class="font-semibold text-brand underline-offset-4 hover:underline">
+                {x.label}
+              </a>
+            ))}
+          </nav>
+        )
+      }
+    </div>
+    <div class="overflow-hidden rounded-card">
+      <iframe
+        src={`https://www.google.com/maps?q=${mapsQuery}&output=embed`}
+        title={`Mapa — ${s.businessName}`}
+        class="h-72 w-full border-0 md:h-full"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>

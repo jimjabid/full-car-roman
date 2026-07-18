@@ -1,0 +1,61 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const settingsEntry = await getEntry('settings', 'settings');
+if (!settingsEntry) throw new Error('Missing src/content/site/settings.yaml');
+const s = settingsEntry.data;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const metaDescription = description ?? s.seo.description;
+const fullTitle = `${title} — ${s.seo.titleSuffix}`;
+
+// JSON-LD built with JSON.stringify only — never template-string concatenation
+// of CMS content into <script> (XSS sink). NAP must match the visible page.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': s.schemaType,
+  name: s.businessName,
+  description: metaDescription,
+  telephone: s.phone,
+  url: Astro.site?.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: s.address.street,
+    addressLocality: s.address.locality,
+    addressRegion: s.address.region,
+    postalCode: s.address.postalCode,
+    addressCountry: s.address.country,
+  },
+  ...(s.geo && {
+    geo: { '@type': 'GeoCoordinates', latitude: s.geo.latitude, longitude: s.geo.longitude },
+  }),
+  openingHoursSpecification: s.hours.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.days,
+    opens: h.opens,
+    closes: h.closes,
+  })),
+  ...(s.priceRange && { priceRange: s.priceRange }),
+  ...(s.socials.length && { sameAs: s.socials.map((x) => x.url) }),
+};
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={metaDescription} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={metaDescription} />
+<meta property="og:url" content={canonical} />
+{s.seo.ogImage && <meta property="og:image" content={new URL(s.seo.ogImage, Astro.site)} />}
+<meta property="og:locale" content="es_AR" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

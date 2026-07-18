@@ -1,0 +1,32 @@
+businessName: "Full Car Roman"
+tagline: "Usados seleccionados en Palermo — permuta y financiación"
+phone: "+54 9 11 5006-2962"
+whatsapp: "+54 9 11 5006-2962"
+# email: TODO(client) — business email pending domain purchase (BRIEF §Deploy)
+address:
+  street: "Av. Córdoba 3700"
+  locality: "Palermo"
+  region: "CABA"
+  postalCode: "C1188AAP"
+  country: "AR"
+geo:
+  latitude: -34.5987
+  longitude: -58.4113
+# TODO(client): real opening hours — placeholder pending confirmation (BRIEF open question)
+hours:
+  - days: "Lun–Vie"
+    opens: "09:00"
+    closes: "18:00"
+  - days: "Sáb"
+    opens: "10:00"
+    closes: "14:00"
+priceRange: "$$"
+socials:
+  - label: "Instagram"
+    url: "https://www.instagram.com/fullcarroman/"
+  - label: "Facebook"
+    url: "https://www.facebook.com/FULLCARROMAN/"
+schemaType: "AutoDealer"
+seo:
+  titleSuffix: "Full Car Roman | Autos usados en Palermo"
+  description: "Concesionaria multimarca en Av. Córdoba 3700, Palermo. Usados seleccionados, permuta con tasación justa y financiación. Consultá por WhatsApp."

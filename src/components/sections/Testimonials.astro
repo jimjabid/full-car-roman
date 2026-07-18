@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+
+const testimonials = (await getCollection('testimonials')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+{
+  testimonials.length > 0 && (
+    <section class="bg-surface-subtle py-20" data-animate-section>
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 class="text-3xl font-bold text-center">Lo que dicen nuestros clientes</h2>
+        <div class="mt-12 grid gap-8 md:grid-cols-2">
+          {testimonials.map((t) => (
+            <figure class="rounded-card bg-surface p-6">
+              <blockquote class="text-ink-soft">"{t.data.quote}"</blockquote>
+              <figcaption class="mt-4 font-semibold">
+                {t.data.author}
+                {t.data.rating && (
+                  <span class="ml-2 text-accent" aria-label={`${t.data.rating} de 5`}>
+                    {'★'.repeat(t.data.rating)}
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

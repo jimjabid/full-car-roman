@@ -1,0 +1,36 @@
+---
+import { getEntry } from 'astro:content';
+
+const heroEntry = await getEntry('hero', 'hero');
+if (!heroEntry) throw new Error('Missing src/content/site/hero.yaml');
+const hero = heroEntry.data;
+---
+
+<section class="bg-surface-subtle border-b border-surface">
+  <div class="mx-auto max-w-6xl px-6 py-12 text-center md:py-16">
+    <h1 class="text-3xl font-bold tracking-tight text-brand md:text-5xl" data-animate="hero-headline">
+      {hero.headline}
+    </h1>
+    <p class="mx-auto mt-4 max-w-2xl text-ink-soft md:text-lg" data-animate="hero-subheadline">
+      {hero.subheadline}
+    </p>
+    {
+      hero.badges.length > 0 && (
+        <ul class="mt-6 flex flex-wrap justify-center gap-3" data-animate="hero-badges">
+          {hero.badges.map((b) => (
+            <li class="rounded-pill border-2 border-accent px-4 py-1 text-sm font-semibold text-accent">
+              {b}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <a
+      href={hero.ctaHref}
+      class="mt-8 inline-block rounded-pill bg-accent px-8 py-4 font-semibold text-surface-subtle"
+      data-animate="hero-cta"
+    >
+      {hero.ctaLabel}
+    </a>
+  </div>
+</section>

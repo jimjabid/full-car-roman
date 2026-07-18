@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+
+/*
+ * Brand tokens — the ONLY place colors are defined.
+ * Components use utilities (bg-brand, text-accent, bg-surface…) — raw hex in a component is a review violation.
+ * Palette sampled from the Full Car Roman logo: navy + maroon on light gray (see BRIEF §Brand).
+ */
+@theme {
+  --color-brand: #1e3a5f; /* navy — headings, ink, footer band */
+  --color-accent: #8b1e2d; /* maroon — price, CTA pills, accents */
+  --color-surface: #f2f2f2; /* page background */
+  --color-surface-subtle: #ffffff; /* cards */
+  --color-ink: #1e3a5f;
+  --color-ink-soft: #46617e;
+
+  --radius-card: 20px;
+  --radius-pill: 100px;
+
+  --font-sans: "Poppins", system-ui, "Segoe UI", sans-serif;
+}
+
+/*
+ * Tailwind v4: ALL custom CSS goes inside @layer — un-layered CSS has higher
+ * specificity than utilities and silently overrides them.
+ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbars on the card slider / lightbox tracks (they scroll-snap) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
