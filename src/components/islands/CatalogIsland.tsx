@@ -20,6 +20,7 @@ export interface Vehicle {
   price: string | null;
   featured: boolean;
   sold: boolean;
+  description: string;
   images: VehicleImage[];
 }
 
@@ -196,6 +197,83 @@ function Lightbox({
   );
 }
 
+function DetailModal({
+  vehicle,
+  whatsapp,
+  onClose,
+}: {
+  vehicle: Vehicle;
+  whatsapp: string;
+  onClose: () => void;
+}) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Descripción de ${vehicle.title}`}
+      className="fixed inset-0 z-50 flex items-end justify-center bg-brand/60 p-0 sm:items-center sm:p-6"
+      onClick={onClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-card bg-surface-subtle p-6 sm:rounded-card"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-xl font-bold text-brand">
+            {vehicle.title} <span className="font-semibold text-ink-soft">({vehicle.year})</span>
+          </h3>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar descripción"
+            className="shrink-0 rounded-pill bg-surface px-3 py-1 text-lg font-bold text-brand"
+          >
+            ✕
+          </button>
+        </div>
+        <p className="mt-2 text-sm font-semibold text-ink-soft">
+          {vehicle.km.toLocaleString('es-AR')} km · <span className="capitalize">{vehicle.fuel}</span> ·{' '}
+          <span className="capitalize">{vehicle.transmission}</span> ·{' '}
+          <span className="font-bold text-accent">{vehicle.price ?? 'Consultar precio'}</span>
+        </p>
+        <div className="mt-4 space-y-3 text-ink-soft">
+          {(vehicle.description || 'Consultanos por más detalles de esta unidad.')
+            .split(/\n{2,}/)
+            .map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+        </div>
+        <a
+          href={waLink(whatsapp, vehicle)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 flex items-center justify-center gap-2 rounded-pill bg-accent px-6 py-3 font-semibold text-surface-subtle"
+        >
+          <WhatsAppIcon />
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export default function CatalogIsland({ vehicles, whatsapp, placeholderSrc }: Props) {
   const [search, setSearch] = useState('');
   const [marca, setMarca] = useState(ALL);
@@ -207,6 +285,7 @@ export default function CatalogIsland({ vehicles, whatsapp, placeholderSrc }: Pr
   const [yearFrom, setYearFrom] = useState(minYear);
   const [yearTo, setYearTo] = useState(maxYear);
   const [lightbox, setLightbox] = useState<{ vehicle: Vehicle; index: number } | null>(null);
+  const [detail, setDetail] = useState<Vehicle | null>(null);
 
   const marcas = useMemo(
     () => [...new Set(vehicles.map((v) => v.marca))].sort((a, b) => a.localeCompare(b)),
@@ -330,9 +409,16 @@ export default function CatalogIsland({ vehicles, whatsapp, placeholderSrc }: Pr
                 onOpen={(index) => setLightbox({ vehicle: v, index })}
               />
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-lg font-bold text-brand">
-                  {v.title} <span className="font-semibold text-ink-soft">({v.year})</span>
-                </h3>
+                <button
+                  type="button"
+                  onClick={() => setDetail(v)}
+                  className="text-left"
+                  aria-label={`Ver descripción de ${v.title}`}
+                >
+                  <h3 className="text-lg font-bold text-brand">
+                    {v.title} <span className="font-semibold text-ink-soft">({v.year})</span>
+                  </h3>
+                </button>
                 <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-ink-soft">
                   <div>
                     <dt className="inline font-semibold text-brand">Precio: </dt>
@@ -351,6 +437,13 @@ export default function CatalogIsland({ vehicles, whatsapp, placeholderSrc }: Pr
                     <dd className="inline capitalize">{v.transmission}</dd>
                   </div>
                 </dl>
+                <button
+                  type="button"
+                  onClick={() => setDetail(v)}
+                  className="mt-3 self-start text-sm font-semibold text-accent underline underline-offset-4"
+                >
+                  Ver descripción
+                </button>
                 <a
                   href={waLink(whatsapp, v)}
                   target="_blank"
@@ -373,6 +466,8 @@ export default function CatalogIsland({ vehicles, whatsapp, placeholderSrc }: Pr
           onClose={() => setLightbox(null)}
         />
       )}
+
+      {detail && <DetailModal vehicle={detail} whatsapp={whatsapp} onClose={() => setDetail(null)} />}
     </div>
   );
 }

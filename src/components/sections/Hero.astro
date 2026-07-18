@@ -1,5 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import logo from '../../assets/full-car-roman-svg-v3-logo.svg';
 
 const heroEntry = await getEntry('hero', 'hero');
 if (!heroEntry) throw new Error('Missing src/content/site/hero.yaml');
@@ -8,6 +10,13 @@ const hero = heroEntry.data;
 
 <section class="bg-surface-subtle border-b border-surface">
   <div class="mx-auto max-w-6xl px-6 py-12 text-center md:py-16">
+    <Image
+      src={logo}
+      alt="Full Car Roman — Roman Automotores"
+      class="mx-auto -my-6 h-36 w-auto md:h-48"
+      loading="eager"
+      data-animate="hero-logo"
+    />
     <h1 class="text-3xl font-bold tracking-tight text-brand md:text-5xl" data-animate="hero-headline">
       {hero.headline}
     </h1>

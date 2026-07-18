@@ -2,7 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import CatalogIsland from '../islands/CatalogIsland';
-import placeholder from '../../assets/place-holder-car-image.svg';
+import placeholder from '../../assets/place-holder-car-image-v2.svg';
 
 const settingsEntry = await getEntry('settings', 'settings');
 if (!settingsEntry) throw new Error('Missing src/content/site/settings.yaml');
@@ -24,6 +24,7 @@ const vehicles = await Promise.all(
       price: v.data.price ?? null,
       featured: v.data.featured,
       sold: v.data.sold,
+      description: v.body?.trim() ?? '',
       images: await Promise.all(
         v.data.images.map(async (img) => {
           const out = await getImage({ src: img.src, widths: [480, 960], format: 'webp' });

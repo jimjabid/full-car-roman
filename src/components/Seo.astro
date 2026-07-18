@@ -15,6 +15,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const metaDescription = description ?? s.seo.description;
 const fullTitle = `${title} — ${s.seo.titleSuffix}`;
 
+// og:image must be an absolute URL under the deploy base (WhatsApp/FB resolve it
+// cold, no relative paths) and a raster format — WhatsApp ignores SVG previews.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ogImage = s.seo.ogImage
+  ? new URL(`${base}/${s.seo.ogImage.replace(/^\//, '')}`, Astro.site)
+  : undefined;
+
 // JSON-LD built with JSON.stringify only — never template-string concatenation
 // of CMS content into <script> (XSS sink). NAP must match the visible page.
 const jsonLd = {
@@ -51,11 +58,27 @@ const jsonLd = {
 <link rel="canonical" href={canonical} />
 
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content={s.businessName} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={metaDescription} />
 <meta property="og:url" content={canonical} />
-{s.seo.ogImage && <meta property="og:image" content={new URL(s.seo.ogImage, Astro.site)} />}
+{
+  ogImage && (
+    <>
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:secure_url" content={ogImage} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`${s.businessName} — ${s.tagline}`} />
+    </>
+  )
+}
 <meta property="og:locale" content="es_AR" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={metaDescription} />
+{ogImage && <meta name="twitter:image" content={ogImage} />}
+{ogImage && <meta name="twitter:image:alt" content={`${s.businessName} — ${s.tagline}`} />}
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

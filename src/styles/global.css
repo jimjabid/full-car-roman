@@ -6,7 +6,14 @@
 /*
  * Brand tokens — the ONLY place colors are defined.
  * Components use utilities (bg-brand, text-accent, bg-surface…) — raw hex in a component is a review violation.
- * Palette sampled from the Full Car Roman logo: navy + maroon on light gray (see BRIEF §Brand).
+ *
+ * CURRENT PALETTE (chosen for the page — logo red judged too vibrant for large surfaces):
+ *   --color-brand:  #1e3a5f (navy)    --color-accent: #8b1e2d (maroon)
+ * V3 LOGO PALETTE (if you want to experiment, swap these in and compare):
+ *   navy #0a1128 · red #da251d · soft red #f06060 · black text/rings
+ * To try logo colors: --color-brand: #0a1128; --color-accent: #da251d;
+ * To revert: restore the CURRENT PALETTE values above. Nothing else needs touching —
+ * every component reads these two variables (plus surface/ink below).
  */
 @theme {
   --color-brand: #1e3a5f; /* navy — headings, ink, footer band */
