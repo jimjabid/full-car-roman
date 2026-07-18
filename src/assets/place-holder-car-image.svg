@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <!-- Soft gray background -->
+  <rect width="800" height="450" fill="#F3F4F6" />
+  
+  <!-- Subtle inner border for depth -->
+  <rect x="2" y="2" width="796" height="446" fill="none" stroke="#E5E7EB" stroke-width="4" rx="12" />
+
+  <g transform="translate(0, -20)">
+    <!-- Minimalist Navy Blue Car Silhouette -->
+    <!-- Car Body -->
+    <path d="M 280,260 
+             L 320,190 
+             C 340,170 380,170 460,170 
+             C 500,170 540,200 560,260 
+             L 590,260 
+             C 610,260 610,300 590,300 
+             L 230,300 
+             C 210,300 210,260 230,260 
+             Z" 
+          fill="#0f172a" />
+    
+    <!-- Red Accent Line (Speed line) -->
+    <rect x="350" y="320" width="100" height="4" fill="#DA251D" rx="2" />
+
+    <!-- Left Wheel -->
+    <circle cx="300" cy="300" r="30" fill="#F3F4F6" />
+    <circle cx="300" cy="300" r="22" fill="#0f172a" />
+    
+    <!-- Right Wheel -->
+    <circle cx="520" cy="300" r="30" fill="#F3F4F6" />
+    <circle cx="520" cy="300" r="22" fill="#0f172a" />
+  </g>
+
+  <!-- Placeholder Text -->
+  <text x="400" y="380" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="bold" fill="#64748B" text-anchor="middle" letter-spacing="2">
+    FOTO EN CAMINO
+  </text>
+  
+  <!-- Brand subtle text -->
+  <text x="400" y="410" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="normal" fill="#94A3B8" text-anchor="middle" letter-spacing="4">
+    FULL CAR ROMAN
+  </text>
+</svg>

@@ -1,17 +1,17 @@
 ---
 import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import logo from '../../assets/full-car-roman-svg-v2-logo.svg';
 
 const settingsEntry = await getEntry('settings', 'settings');
 if (!settingsEntry) throw new Error('Missing src/content/site/settings.yaml');
 const s = settingsEntry.data;
-// TODO(client): replace text mark with the logo asset (SVG) once dropped into src/assets/
 ---
 
 <header class="sticky top-0 z-40 bg-surface-subtle/95 backdrop-blur border-b border-surface">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-    <a href="#" class="flex items-baseline gap-1 whitespace-nowrap">
-      <span class="text-lg font-bold text-brand">Full Car</span>
-      <span class="text-lg font-bold text-accent">Roman</span>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
+    <a href="#" class="shrink-0" aria-label={s.businessName}>
+      <Image src={logo} alt={`${s.businessName} — logo`} class="h-12 w-auto" loading="eager" />
     </a>
     <nav class="no-scrollbar flex gap-6 overflow-x-auto text-sm font-semibold text-brand">
       <a href="#catalogo" class="hover:text-accent">Catálogo</a>

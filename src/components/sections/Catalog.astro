@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import CatalogIsland from '../islands/CatalogIsland';
+import placeholder from '../../assets/place-holder-car-image.svg';
 
 const settingsEntry = await getEntry('settings', 'settings');
 if (!settingsEntry) throw new Error('Missing src/content/site/settings.yaml');
@@ -43,6 +44,6 @@ const vehicles = await Promise.all(
     Stock real, renovado todas las semanas. ¿No ves lo que buscás? Escribinos.
   </p>
   <div class="mt-10">
-    <CatalogIsland client:visible vehicles={vehicles} whatsapp={waDigits} />
+    <CatalogIsland client:visible vehicles={vehicles} whatsapp={waDigits} placeholderSrc={placeholder.src} />
   </div>
 </section>

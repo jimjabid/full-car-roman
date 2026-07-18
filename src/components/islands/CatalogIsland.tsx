@@ -26,6 +26,7 @@ export interface Vehicle {
 interface Props {
   vehicles: Vehicle[];
   whatsapp: string; // digits only, e.g. 5491150062962
+  placeholderSrc: string; // branded "foto en camino" SVG for photo-less vehicles
 }
 
 const ALL = 'todas';
@@ -43,30 +44,31 @@ function WhatsAppIcon() {
   );
 }
 
-function Placeholder({ title }: { title: string }) {
+function Placeholder({ title, src }: { title: string; src: string }) {
   return (
-    <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-brand/10 text-brand">
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-10 w-10 fill-current opacity-60">
-        <path d="M5 11 6.5 6.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h1a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-1v1a1 1 0 0 1-2 0v-1H7v1a1 1 0 0 1-2 0v-1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1h1Zm2.1 0h9.8l-1.2-3.5a.5.5 0 0 0-.5-.3H8.8a.5.5 0 0 0-.5.3L7.1 11ZM7 15.5a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm10 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z" />
-      </svg>
-      <span className="px-4 text-center text-xs font-semibold opacity-70">
-        Fotos próximamente — {title}
-      </span>
-    </div>
+    <img
+      src={src}
+      alt={`Fotos próximamente — ${title}`}
+      loading="lazy"
+      className="aspect-[4/3] w-full bg-surface object-cover"
+    />
   );
 }
 
 function CardSlider({
   vehicle,
+  placeholderSrc,
   onOpen,
 }: {
   vehicle: Vehicle;
+  placeholderSrc: string;
   onOpen: (index: number) => void;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
-  if (vehicle.images.length === 0) return <Placeholder title={vehicle.title} />;
+  if (vehicle.images.length === 0)
+    return <Placeholder title={vehicle.title} src={placeholderSrc} />;
 
   const onScroll = () => {
     const el = trackRef.current;
@@ -194,7 +196,7 @@ function Lightbox({
   );
 }
 
-export default function CatalogIsland({ vehicles, whatsapp }: Props) {
+export default function CatalogIsland({ vehicles, whatsapp, placeholderSrc }: Props) {
   const [search, setSearch] = useState('');
   const [marca, setMarca] = useState(ALL);
   const [caja, setCaja] = useState(ALL);
@@ -322,7 +324,11 @@ export default function CatalogIsland({ vehicles, whatsapp }: Props) {
                   Destacado
                 </span>
               )}
-              <CardSlider vehicle={v} onOpen={(index) => setLightbox({ vehicle: v, index })} />
+              <CardSlider
+                vehicle={v}
+                placeholderSrc={placeholderSrc}
+                onOpen={(index) => setLightbox({ vehicle: v, index })}
+              />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-bold text-brand">
                   {v.title} <span className="font-semibold text-ink-soft">({v.year})</span>
