@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 // The one hydrated island (client:visible): catalog filters, per-card image
 // slider, and fullscreen lightbox. Everything else on the page is zero-JS.
@@ -149,7 +150,9 @@ function Lightbox({
     if (el) el.scrollLeft = startIndex * el.clientWidth;
   }, [startIndex]);
 
-  return (
+  // Portal to <body>: any transformed ancestor (e.g. GSAP reveals) would turn
+  // position:fixed into section-relative positioning and break the overlay.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -193,7 +196,8 @@ function Lightbox({
       <p className="p-4 text-center text-sm text-surface-subtle/80">
         {active + 1} / {vehicle.images.length}
       </p>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -222,7 +226,7 @@ function DetailModal({
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -270,7 +274,8 @@ function DetailModal({
           Consultar por WhatsApp
         </a>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

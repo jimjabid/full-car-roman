@@ -28,13 +28,16 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     });
   }
 
-  // Section reveals — one trigger per [data-animate-section], once only
+  // Section reveals — one trigger per [data-animate-section], once only.
+  // clearProps: a lingering transform makes the section a containing block for
+  // position:fixed descendants (modals/lightbox would render inside the section).
   gsap.utils.toArray<HTMLElement>('[data-animate-section]').forEach((section) => {
     gsap.from(section, {
       opacity: 0,
       y: 40,
       duration: 0.6,
       ease: 'power2.out',
+      clearProps: 'transform,opacity',
       scrollTrigger: { trigger: section, start: 'top 80%', once: true },
     });
   });
