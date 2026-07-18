@@ -442,12 +442,15 @@ export default function CatalogIsland({ vehicles, whatsapp, placeholderSrc }: Pr
                     <dd className="inline capitalize">{v.transmission}</dd>
                   </div>
                 </dl>
+                {v.description && (
+                  <p className="mt-3 line-clamp-3 text-sm text-ink-soft">{v.description}</p>
+                )}
                 <button
                   type="button"
                   onClick={() => setDetail(v)}
-                  className="mt-3 self-start text-sm font-semibold text-accent underline underline-offset-4"
+                  className="mt-1 self-start text-sm font-semibold text-accent underline underline-offset-4"
                 >
-                  Ver descripción
+                  Ver más
                 </button>
                 <a
                   href={waLink(whatsapp, v)}
